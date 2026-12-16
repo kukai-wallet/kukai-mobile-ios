@@ -119,7 +119,7 @@ jobs:
       # Manually upload the dSYM's we care about to sentry, to avoid having annoying tool installed on dev machine
       - name: Install Sentry CLI
         if: ${{ success() }}
-        run: brew install getsentry/tools/sentry-cli
+        run: brew install getsentry/tools/sentry-cli@3
 
       - name: Upload dSYM
         if: ${{ success() }}
