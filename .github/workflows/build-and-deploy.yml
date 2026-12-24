@@ -119,7 +119,12 @@ jobs:
       # Manually upload the dSYM's we care about to sentry, to avoid having annoying tool installed on dev machine
       - name: Install Sentry CLI
         if: ${{ success() }}
-        run: brew install getsentry/tools/sentry-cli
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -fsSL -o "$RUNNER_TEMP/bin/sentry-cli" https://downloads.sentry-cdn.com/sentry-cli/3.8.4/sentry-cli-Darwin-universal
+          echo "b13d1efc827ba06b202e539c44e3ba3633b9b3f028e415de3392f320225ed91b  $RUNNER_TEMP/bin/sentry-cli" | shasum -a 256 -c -
+          chmod +x "$RUNNER_TEMP/bin/sentry-cli"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
 
       - name: Upload dSYM
         if: ${{ success() }}
